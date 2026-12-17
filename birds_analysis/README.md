@@ -4,7 +4,9 @@ Preuve de concept : estimer la diversité alpha, bêta et gamma des oiseaux par 
 
 L'analyse suit celle des champignons ([`fungi_analysis/`](../fungi_analysis/)) de Stolf, Rigon et Dunson. La méthode est décrite dans leur [preprint](../Stolf_Rigon_Dunson_2026_arXiv-2608.11180v3.pdf) ([arXiv:2608.11180](https://arxiv.org/abs/2608.11180)).
 
-**État au 16 décembre 2026 :** l'extraction est terminée et vérifiée. Le script d'analyse est écrit. Aucun résultat sur les vraies données n'est disponible.
+**À consulter :** [les figures](https://biodiversitequebec.github.io/evaluation_richesse_mosaic/) · [les données agrégées](https://object-arbutus.alliancecan.ca/d68de45e9bdf42269bb4a5fba19d525f:bq-sandbox/vincent/mosaic-birds/index.html)
+
+**État au 16 décembre 2026 :** les provinces naturelles sont analysées. Les régions naturelles restent à faire.
 
 | Fichier | Contenu |
 |---|---|
@@ -15,6 +17,7 @@ L'analyse suit celle des champignons ([`fungi_analysis/`](../fungi_analysis/)) d
 | [`extraction/`](extraction/) | Scripts qui produisent les données |
 | [`fitBirds.R`](fitBirds.R), [`outputs.R`](outputs.R), [`run_birds.sh`](run_birds.sh) | Analyse, stockage des sorties, lancement dans `screen` |
 | `results/` | Tableaux et figures, un dossier par analyse |
+| [`figures_oiseaux.Rmd`](figures_oiseaux.Rmd) | Source de la [page des figures](https://biodiversitequebec.github.io/evaluation_richesse_mosaic/) |
 
 ## Ce qu'on cherche à savoir
 
@@ -32,11 +35,11 @@ Le but est de vérifier que la chaîne fonctionne et que les résultats sont pla
 |---|---|
 | 1. Installer R et tester MOSAIC sur un extrait des champignons | Fait |
 | 2. Extraire et agréger les observations d'oiseaux | Fait |
-| 3. Partager le fichier agrégé avec l'équipe | À faire |
+| 3. Partager le fichier agrégé avec l'équipe | Fait |
 | 4. Écrire le script d'analyse, d'après `fungi_analysis/fitFungi.R` | Fait |
-| 5. Analyser les provinces naturelles | À faire |
+| 5. Analyser les provinces naturelles | Fait |
 | 6. Analyser les régions naturelles | À faire |
-| 7. Produire les figures alpha, bêta et gamma, et une courte note | À faire |
+| 7. Publier les figures, les mêmes que pour les champignons | Fait pour les provinces naturelles |
 | 8. Décider avec l'équipe s'il faut aller plus loin | À faire |
 
 ### Deux niveaux d'ambition
@@ -50,7 +53,7 @@ Le plan vise la faisabilité. Le résultat scientifique est une suite possible, 
 | **Échantillon** | Région × année | Comparé à d'autres définitions (visite, cellule × année) |
 | **Sigma** | Une valeur (0,6, comme dans l'article) | Plusieurs valeurs comparées |
 | **Validation** | Convergence de base, comparaison à Jaccard et Ochiai | Diagnostics complets, prédiction sur des données cachées, comparaison à Chao2, revue écologique |
-| **Livrable** | Figures et courte note | Méthode documentée, chiffres défendables |
+| **Livrable** | Page de figures | Méthode documentée, chiffres défendables |
 | **Limite** | Aucun chiffre à citer | Les biais d'eBird restent (routes, sud, espèces faciles à voir) |
 
 ## Des champignons aux oiseaux
@@ -64,7 +67,7 @@ Le plan vise la faisabilité. Le résultat scientifique est une suite possible, 
 
 ## Données
 
-Les données ne sont **pas** dans ce dépôt. L'extraction les écrit dans le dossier indiqué par `MOSAIC_DATA_DIR`.
+Les données ne sont **pas** dans ce dépôt. On peut [les télécharger](https://object-arbutus.alliancecan.ca/d68de45e9bdf42269bb4a5fba19d525f:bq-sandbox/vincent/mosaic-birds/index.html). L'extraction les écrit dans le dossier indiqué par `MOSAIC_DATA_DIR`.
 
 | Fichier | Contenu |
 |---|---|
@@ -188,6 +191,16 @@ Le fichier `outputs.csv` de chaque analyse donne la taille et l'emplacement de c
 | `diagnostics.csv` | Convergence du modèle |
 
 [`build_download_page.py`](build_download_page.py) rassemble les gros fichiers et les données agrégées avec une page qui les liste, prête à déposer sur Arbutus.
+
+### Refaire la page des figures
+
+La page reprend les figures de `results/cadre_eco_1/`, sans rien recalculer. Depuis la racine du dépôt :
+
+```bash
+Rscript -e 'rmarkdown::render("birds_analysis/figures_oiseaux.Rmd", output_file = "index.html", output_dir = "docs")'
+```
+
+GitHub publie le contenu de `docs/`.
 
 ## Environnement R
 

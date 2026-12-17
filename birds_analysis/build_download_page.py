@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 DATA_FILES = {
+    "README.md": "Description des données : sources, colonnes, filtres et limites. À lire d'abord",
     "birds_region_year_species.parquet": "Présence et effort par niveau, région, année et espèce, 1980 à 2024",
     "regions.parquet": "Polygones simplifiés des régions (GeoParquet)",
     "regions_annees.csv": "Effort, climat et nombre d'espèces par région et par année",
@@ -32,7 +33,8 @@ td:last-child{{white-space:nowrap;text-align:right}}</style></head><body>
 <h1>MOSAIC : oiseaux du Québec</h1>
 <p>Preuve de concept de Biodiversité Québec. Données agrégées par région, sans position d'observation.
 Les résultats ne sont pas faits pour être cités.
-Code et description : <a href="https://github.com/BiodiversiteQuebec/MOSAIC_EVALUATION">MOSAIC_EVALUATION</a>.</p>
+Code et description : <a href="https://github.com/BiodiversiteQuebec/evaluation_richesse_mosaic/tree/birds-extraction/birds_analysis">evaluation_richesse_mosaic</a>.
+Figures : <a href="https://biodiversitequebec.github.io/evaluation_richesse_mosaic/">page des figures</a>.</p>
 {sections}</body></html>
 """
 

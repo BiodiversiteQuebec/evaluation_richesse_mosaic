@@ -1,4 +1,4 @@
-# MOSAIC_EVALUATION : consignes pour les agents
+# evaluation_richesse_mosaic : consignes pour les agents
 
 Fork de [federicastolf/MOSAIC](https://github.com/federicastolf/MOSAIC) par Biodiversité Québec, pour évaluer le modèle MOSAIC sur des données du Québec. Le [README.md](README.md) est celui des auteurs d'origine.
 
@@ -9,6 +9,7 @@ Fork de [federicastolf/MOSAIC](https://github.com/federicastolf/MOSAIC) par Biod
 | `functs/`, `fungi_analysis/`, `simulations/`, `example.R`, `README.md` | Auteurs de MOSAIC | Modèle, analyse des champignons, simulations |
 | [`birds_analysis/`](birds_analysis/) | Biodiversité Québec | Oiseaux du Québec par région naturelle ([consignes](birds_analysis/AGENTS.md), [décisions](birds_analysis/DECISIONS.md), [questions ouvertes](birds_analysis/QUESTIONS.md)) |
 | `env/` | Biodiversité Québec | Installation des paquets R |
+| `docs/` | Biodiversité Québec | [Page des figures](https://biodiversitequebec.github.io/evaluation_richesse_mosaic/), produite par `birds_analysis/figures_oiseaux.Rmd`. Ne pas la modifier à la main |
 | [`Stolf_Rigon_Dunson_2026_arXiv-2608.11180v3.pdf`](Stolf_Rigon_Dunson_2026_arXiv-2608.11180v3.pdf) | Auteurs de MOSAIC, CC BY 4.0 | Description de la méthode |
 
 ## Règles

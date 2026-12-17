@@ -1,0 +1,21 @@
+"region_id","site","cz","n","visits","observed","fitted","fitted_lo","fitted_hi","plus10","plus10_lo","plus10_hi"
+858017,"Hautes-terres d'Algoma","South",2,3,16,93.74325,75,114,50.35775,32,75
+858018,"Hautes-terres de Mistassini","North",24,7973,219,292.85725,268,316,233.51425,226,241
+858019,"Estuaire et golfe du Saint-Laurent","North",24,55378,367,334.78425,311,357,371.3215,368,376
+858020,"Les Laurentides centrales","North",24,190244,378,232.3595,208,256,380.049,378,383
+858021,"Plateau de la Moyenne-et-Basse-Côte-Nord","North",24,16087,273,316.61375,294,339,281.973,277,288
+858022,"Plateau central du Nord-du-Québec","North",20,1619,131,154.435,129,180,146.095,139,155
+858023,"Collines de la Grande Rivière","North",24,1941,175,179.949,154.975,206,188.8915,182,197
+858024,"Bassin de la baie d'Ungava","North",24,1178,135,102.67375,82,125,143.14725,138,149
+858025,"Massif du Labrador septentrional","North",13,186,71,134.98675,110,160,85.3445,78,94
+858026,"Péninsule d'Ungava","North",24,1511,118,24.57825,15,36,120.21475,118,123
+858027,"Détroit d'Hudson","North",13,51,52,78.82925,60,100,64.40125,57,73
+858028,"Baie d'Hudson","North",17,120,142,111.5535,90,135,159.11425,151,168
+859181,"Les Adirondacks","South",20,1005,164,230.923,204,258,180.674,173,189
+859184,"Hautes-terres d'Algonquin","South",22,104,122,220.399,196,245,134.369,128,142
+859186,"Basses-terres du Saint-Laurent","South",24,970971,411,290.98175,266,314,412.43275,411,415
+859188,"Les Appalaches","South",24,431369,385,330.89675,309,352,387.94375,385,392
+859190,"Les Laurentides méridionales","South",24,243462,344,277.3745,253,301,347.80525,344,352
+859191,"Basses-terres de l'Abitibi","North",24,122122,314,207.45975,183,232,317.0875,314,321
+859193,"Plateau du Labrador central","North",7,56,53,142.087,120,165,75.0015,65,87
+859194,"Basses-terres de la baie James","North",22,993,188,264.84525,239.975,291,205.621,198,214

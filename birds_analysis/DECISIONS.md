@@ -42,6 +42,8 @@ Pour changer une décision, ajouter une ligne datée au tableau « Décisions re
 |---|---|---|
 | 2026-12-16 | Fork public dans l'organisation BiodiversiteQuebec, code seulement | Garde le lien avec le code des auteurs. Aucune donnée d'entrée n'y entre |
 | 2026-12-16 | Sorties en fichiers statiques : dans le dépôt jusqu'à 5 Mo, sur Arbutus au-delà | Les résultats se lisent avec le code, sans alourdir le dépôt |
+| 2026-12-16 | Dépôt renommé `evaluation_richesse_mosaic` | Nom en minuscules. C'est le même fork : l'ancienne adresse redirige |
+| 2026-12-16 | Page de figures en R Markdown, publiée avec GitHub Pages, sans analyse des résultats | Montrer les mêmes figures que pour les champignons, avec des légendes pour les oiseaux |
 
 ## Décisions remplacées
 

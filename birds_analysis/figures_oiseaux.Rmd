@@ -1,0 +1,74 @@
+---
+title: "MOSAIC appliqué aux oiseaux du Québec"
+subtitle: "Figures de la preuve de concept, par province naturelle"
+lang: fr
+output:
+  html_document:
+    self_contained: true
+    theme: cosmo
+    toc: true
+    toc_depth: 2
+    fig_caption: true
+---
+
+```{r setup, include=FALSE}
+# Build the page, from the root of the repository:
+#   Rscript -e 'rmarkdown::render("birds_analysis/figures_oiseaux.Rmd", output_file = "index.html", output_dir = "docs")'
+# The figures come from fitBirds.R: nothing is computed here.
+knitr::opts_chunk$set(echo = FALSE, out.width = "100%", dpi = 96)
+fig <- function(name) knitr::include_graphics(file.path("results", "cadre_eco_1", name))
+```
+
+```{css, echo=FALSE}
+.main-container { max-width: 1300px; }
+p, li { max-width: 48em; }
+p.caption { max-width: 60em; color: #444; margin: 8px 0 40px; }
+```
+
+> **Preuve de concept.** Ces figures montrent que le code fonctionne avec nos données. Elles ne sont pas faites pour être citées.
+
+Ces cinq figures reprennent celles de l'analyse des champignons de [Stolf, Rigon et Dunson (2026)](https://arxiv.org/abs/2608.11180), avec les oiseaux du Québec.
+
+| | Champignons (article) | Oiseaux (ici) |
+|---|---|---|
+| **Site** | Station d'échantillonnage de l'air | Province naturelle (20) |
+| **Échantillon** | Un prélèvement d'air | Une province pendant une année, de 2000 à 2023 (400 en tout) |
+| **Espèces** | 15 352 | 446 |
+| **Groupes de sites** | Zones climatiques | Sud et nord du 49^e^ parallèle |
+
+**Sigma (σ)** règle la part des absences attribuée à une détection manquée. Près de 1, presque toutes les espèces présentes sont vues. Près de 0, beaucoup sont présentes, mais manquées. Les données ne permettent pas de l'estimer : on le fixe, puis on compare.
+
+## Similarité selon sigma
+
+```{r sigma, fig.cap="**Figure 1.** Similarité de la composition en oiseaux entre les 20 provinces naturelles, pour trois valeurs de σ. Chaque case compare deux provinces : plus elle est foncée, plus leurs espèces se ressemblent (blanc = 0, bleu foncé = 1). Les valeurs sont les médianes a posteriori de 1 − bêta. Les provinces sont dans le même ordre qu'à la figure 2, celles du Sud d'abord."}
+fig("betadiv_sigma.png")
+```
+
+## Comparaison avec Jaccard et Ochiai
+
+```{r indices, fig.cap="**Figure 2.** Similarité entre les provinces naturelles selon MOSAIC (σ = 0,6) et selon deux indices classiques, Jaccard et Ochiai. Ces indices sont calculés sur les espèces observées, sans tenir compte de la détection. Même échelle de couleur qu'à la figure 1. La bande à gauche indique les provinces au sud (turquoise) et au nord (rouge) du 49e parallèle."}
+fig("comp_betadiv_oc.png")
+```
+
+## Diversité bêta de trois paires de provinces
+
+```{r densite, fig.cap="**Figure 3.** Distribution a posteriori de la diversité bêta pour trois paires de provinces (σ = 0,6) : deux provinces du Sud, deux du Nord, puis une de chaque. Ce sont les provinces les plus visitées de chaque groupe. Une courbe large indique une estimation plus incertaine. L'échelle horizontale change d'une paire à l'autre."}
+fig("density_beta.png")
+```
+
+## Espèces présentes selon l'effort
+
+```{r rarefaction, fig.cap="**Figure 4.** Nombre d'espèces d'oiseaux présentes dans trois provinces, détectées ou non, selon le nombre d'années d'échantillonnage et pour trois valeurs de σ. Lignes : moyennes a posteriori. Bandes : intervalles de crédibilité à 95 %. Comme dans le script d'origine, les courbes supposent au départ un nombre total d'espèces 30 % plus élevé que l'observé : elles servent à comparer les valeurs de σ entre elles, pas à estimer la richesse."}
+fig("birds_sigma_group.png")
+```
+
+## Espèces partagées entre deux provinces
+
+```{r partagees, fig.cap="**Figure 5.** Nombre d'espèces d'oiseaux partagées par deux provinces selon le nombre d'années d'échantillonnage dans chacune. Points : espèces partagées observées de 2000 à 2023. Ligne et bande bleues : prédiction pour 30 années de plus, avec son intervalle à 95 % (σ = 0,3). Ligne pointillée : fin des données (24 années)."}
+fig("shared_species.png")
+```
+
+## Données et code
+
+- [Données agrégées](https://object-arbutus.alliancecan.ca/d68de45e9bdf42269bb4a5fba19d525f:bq-sandbox/vincent/mosaic-birds/index.html) par région, année et espèce, sans position d'observation. Source : Atlas, Biodiversité Québec.
+- [Code de l'analyse](https://github.com/BiodiversiteQuebec/evaluation_richesse_mosaic/tree/birds-extraction/birds_analysis), adapté du [code des auteurs](https://github.com/federicastolf/MOSAIC).

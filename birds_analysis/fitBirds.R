@@ -255,6 +255,8 @@ save_plot("betadiv_sigma.png", comp_beta, width = 17, height = 5.5)
 
 #-------# comparison with Jaccard + Ochiai #----------#
 
+map_font = ifelse(Q > 40, 10, 12)   # BIRDS: readable region names
+
 betaSIM_median = apply(1 - betaDiv_post6, 1, median)
 matbSIM_median = diag(1, Q)
 matbSIM_median[lower.tri(matbSIM_median)] = betaSIM_median
@@ -274,9 +276,9 @@ diag(C_ordered_plot) = NA
 
 BD_plotmean = pheatmap(C_ordered_plot, treeheight_row = 0, treeheight_col = 0,
                        color = colorRampPalette(c("white", "steelblue1", "dodgerblue4"))(100),
-                       cluster_rows = FALSE, cluster_cols = FALSE,  fontsize = 10,
+                       cluster_rows = FALSE, cluster_cols = FALSE,  fontsize = map_font,
                        show_rownames = TRUE, labels_col = lb_site, 
-                       main = expression("Proposed " * beta * " similarity"),
+                       main = "Similarité MOSAIC",
                        breaks = seq(0, 1, length.out = 101),
                        na_col = "blue4", annotation_names_row = FALSE, 
                        annotation_row = annotation_row, annotation_legend = FALSE, 
@@ -295,10 +297,10 @@ diag(Jac_mat1) = NA
 
 pJac = pheatmap(Jac_mat1, treeheight_row = 0, treeheight_col = 0,
                 color = colorRampPalette(c("white", "steelblue1", "dodgerblue4"))(100),
-                cluster_rows = FALSE, cluster_cols = FALSE, fontsize = 10, 
+                cluster_rows = FALSE, cluster_cols = FALSE, fontsize = map_font, 
                 legend = FALSE, show_rownames = TRUE, labels_col = lb_site,
                 breaks = seq(0, 1, length.out = 101), na_col = "blue4", 
-                main = expression("Jaccard similarity"), 
+                main = "Similarité de Jaccard", 
                 annotation_names_row = FALSE, annotation_row = annotation_row,
                 annotation_legend = FALSE)
 
@@ -314,18 +316,18 @@ pOch = pheatmap(Och_mat1,
                  treeheight_row = 0, treeheight_col = 0,
                  color = colorRampPalette(c("white", "steelblue1", "dodgerblue4"))(100),
                  cluster_rows = FALSE, cluster_cols = FALSE,
-                 fontsize = 10, legend = FALSE,
+                 fontsize = map_font, legend = FALSE,
                  show_rownames = TRUE,
                  labels_col = lb_site,
                  breaks = seq(0, 1, length.out = 101),
-                 na_col = "blue4", main = expression("Ochiai similarity"),
+                 na_col = "blue4", main = "Similarité d'Ochiai",
                  annotation_names_row = FALSE, annotation_row = annotation_row,
                  annotation_legend = FALSE)
 
 comp_betadiv = grid.arrange(BD_plotmean$gtable, pJac$gtable, pOch$gtable, nrow = 1)
 
 # BIRDS: region names are longer and more numerous than the fungi labels
-save_plot("comp_betadiv_oc.png", comp_betadiv, width = 26, height = max(6, 2 + 0.16 * Q))
+save_plot("comp_betadiv_oc.png", comp_betadiv, width = 20, height = 3.5 + 0.25 * Q)
 
 # BIRDS: beta diversity of each pair (dissimilarity: 0 = same, 1 = different)
 pairs_all = combn(1:Q, 2)
@@ -354,17 +356,17 @@ df_pairs = do.call(rbind, lapply(selected_pairs, function(pair) {
   )
   if (length(idx) == 0) stop(paste("Pair not found:", site_a, site_b))
   data.frame(value = betaDiv_post6[idx, ],
-             pair  = paste(site_a, site_b, sep = "-"))
+             pair  = paste(site_a, site_b, sep = " - "))
 }))
 
-pair_levels = sapply(selected_pairs, function(p) paste(p[1], p[2], sep = "-"))
+pair_levels = sapply(selected_pairs, function(p) paste(p[1], p[2], sep = " - "))
 df_pairs$pair = factor(df_pairs$pair, levels = pair_levels)
 
 # plot
 pdens = ggplot(df_pairs, aes(x = value)) +
   geom_density(fill = NA, color = "black", adjust = 2, linewidth = 0.25) +
-  facet_grid(. ~ pair, scales = "free") +
-  labs(x = expression(beta[qr]), y = "Density") +
+  facet_grid(. ~ pair, scales = "free", labeller = label_wrap_gen(32)) +
+  labs(x = "Diversité bêta (0 = mêmes espèces, 1 = aucune en commun)", y = "Densité") +
   scale_x_continuous(breaks = scales::pretty_breaks(n = 3.5)) +
   theme_minimal() +
   theme(axis.title.x = element_text(size = 8), axis.title.y = element_text(size = 6.5), 
@@ -373,7 +375,7 @@ pdens = ggplot(df_pairs, aes(x = value)) +
         strip.text.x  = element_text(size = 7.5))
 pdens
 
-save_plot("density_beta.png", pdens, width = 9, height = 2.5)
+save_plot("density_beta.png", pdens, width = 9, height = 2.8)
 
 ################################################################################
 #------# group-specific rarefaction curves for different values of sigma #-----#
@@ -461,7 +463,7 @@ make_site_plot = function(site_name, q, accum_groups, post_param, Xgroup, sigma_
     scale_color_manual(values = sigma_colors, name = expression(sigma)) +
     scale_fill_manual(values  = sigma_colors, name = expression(sigma)) +
     coord_cartesian(ylim = ylim) +
-    labs(x = "Sampling effort", y = TeX("$L_{q,n_q}$")) +
+    labs(x = "Années d'échantillonnage", y = "Espèces présentes") +
     facet_wrap(~ facet) +
     theme_minimal() +
     theme(
@@ -469,7 +471,7 @@ make_site_plot = function(site_name, q, accum_groups, post_param, Xgroup, sigma_
       axis.text.x = element_text(size = 10), axis.text.y = element_text(size = 10),
       legend.title = element_text(size = 12), legend.text = element_text(size = 10),
       strip.background = element_rect(fill = "grey70", color = NA),
-      strip.text = element_text(size = 12)
+      strip.text = element_text(size = 10)
     )
   if (!show_legend) p = p + theme(legend.position = "none")
   if (!show_y_axis)                                                    
@@ -626,7 +628,7 @@ pall_semi = ggplot() +
               alpha = 0.4) +
   geom_line(data = all_pred, aes(x, mean), linewidth = 0.7, color = "steelblue") +
   facet_wrap(~ pair, nrow = 1, scales = "free_x") +
-  labs(x = "Sampling effort", y = TeX("$C_{n_q, n_r}$")) +
+  labs(x = "Années d'échantillonnage dans chaque province", y = "Espèces partagées") +
   theme_minimal() +
   theme(
     strip.background = element_rect(fill = "grey70", color = NA),

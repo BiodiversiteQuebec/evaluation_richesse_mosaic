@@ -21,7 +21,7 @@ Pour changer une décision, ajouter une ligne datée au tableau « Décisions re
 |---|---|---|
 | 2026-12-16 | Fichier agrégé par niveau, région, année et espèce, sans coordonnées d'observation | Les coordonnées d'observation sont la seule contrainte au partage. La position donnée est le centroïde de la région |
 | 2026-12-16 | Fichier de 1980 à 2024, pour les 8 niveaux écologiques | Permet de changer de période ou de niveau sans refaire l'extraction |
-| 2026-12-16 | Toutes les sources, jeux restreints compris | Le partage de données agrégées n'est pas restreint |
+| 2026-12-16 | Toutes les sources, jeux restreints compris, et fichier agrégé public | Confirmé par le responsable du projet : le partage de données agrégées n'est pas restreint |
 | 2026-12-16 | Jeux à une seule espèce exclus (GPS de fous de Bassan, suivi du huard, etc.) | Ils ajoutent des visites qui ne pouvaient contenir qu'une espèce |
 | 2026-12-16 | Doublons potentiels gardés | Toutes les copies portent le drapeau : les exclure effacerait l'espèce. Compter en présence règle le problème |
 | 2026-12-16 | Colonnes de visites et de cellules gardées | Elles n'entrent pas dans MOSAIC, mais mesurent l'effort |

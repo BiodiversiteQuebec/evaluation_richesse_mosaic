@@ -7,6 +7,7 @@ Ce qui reste à trancher. Une fois la réponse donnée, la question passe dans [
 | 1. Faut-il un minimum de visites par région-année ? | L'interprétation des régions du Nord | Responsable du projet |
 | 2. Quelles valeurs de sigma comparer ? | Rien : on commence avec 0,6 | Responsable du projet |
 | 3. Faut-il viser un résultat scientifique ? | La suite, après les premières figures | Équipe |
+| 4. Faut-il fusionner les noms probablement en double ? | Rien : quelques espèces de trop dans la richesse | Responsable du projet, avec un avis d'ornithologue |
 
 ## 1. Faut-il un minimum de visites par région-année ?
 
@@ -48,3 +49,22 @@ Le script accepte ce minimum avec `MOSAIC_MIN_VISITS`.
 **Ce que ça change.** Il faudrait corriger l'effort inégal, comparer plusieurs définitions d'un échantillon, valider les prédictions et obtenir une revue écologique.
 
 **Proposition.** Décider en équipe, avec les figures des provinces naturelles en main.
+
+## 4. Faut-il fusionner les noms probablement en double ?
+
+**Contexte.** Trois oiseaux du Québec apparaissent sous deux noms dans Atlas, probablement un nom ancien et un nom actuel. Faute d'une source qui le confirme, les deux noms comptent comme deux espèces.
+
+| Nom courant | Observations | Autre nom | Observations |
+|---|---|---|---|
+| Sarcelle d'hiver, *Anas crecca* | 183 055 | *Anas carolinensis* | 137 |
+| Macreuse à ailes blanches, *Melanitta deglandi* | 47 506 | *Melanitta fusca* | 61 |
+| Troglodyte des forêts, *Troglodytes hiemalis* | 153 951 | *Troglodytes troglodytes* | 248 |
+
+**Ce que ça change.** Jusqu'à trois espèces de trop dans la richesse, et une différence artificielle entre une région qui a les deux noms et une région qui n'en a qu'un.
+
+| Option | Gain | Coût |
+|---|---|---|
+| Garder les deux noms | Rien à refaire, aucune supposition | Des espèces comptées deux fois |
+| Fusionner | Richesse plus juste | Une vraie observation de l'espèce eurasienne disparaîtrait. Il faut refaire l'extraction et l'analyse, environ 40 minutes |
+
+**Proposition.** Fusionner, une fois confirmé par une source ou un ornithologue. Les autres cas examinés sont dans [`name_doubtful.csv`](extraction/name_doubtful.csv).

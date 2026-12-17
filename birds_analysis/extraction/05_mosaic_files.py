@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pandas", "pyarrow", "numpy"]
 # ///
-"""Step 6. MOSAIC-format files (same roles as Y and Xgroup in fungi_analysis/fitFungi.R).
+"""Step 5. MOSAIC-format files (same roles as Y and Xgroup in fungi_analysis/fitFungi.R).
 
 For each level in LEVELS_OUT and the years YEARS:
   Y_<level>_<y0>_<y1>.parquet       sampling units (region x year with at least one kept observation) in rows,

@@ -33,10 +33,12 @@ Ces cinq figures reprennent celles de l'analyse des champignons de [Stolf, Rigon
 |---|---|---|
 | **Site** | Station d'échantillonnage de l'air | Province naturelle (20) |
 | **Échantillon** | Un prélèvement d'air | Une province pendant une année, de 2000 à 2023 (400 en tout) |
-| **Espèces** | 15 352 | 446 |
+| **Espèces** | 15 352 | 506 |
 | **Groupes de sites** | Zones climatiques | Sud et nord du 49^e^ parallèle |
 
 **Sigma (σ)** règle la part des absences attribuée à une détection manquée. Près de 1, presque toutes les espèces présentes sont vues. Près de 0, beaucoup sont présentes, mais manquées. Les données ne permettent pas de l'estimer : on le fixe, puis on compare.
+
+**Temps de calcul :** 8 minutes pour estimer le modèle et produire toutes les figures, avec 15 cœurs (Intel Xeon E5-2660 v3). La préparation des données prend environ 30 minutes de plus, une seule fois.
 
 ## Similarité selon sigma
 
@@ -70,5 +72,7 @@ fig("shared_species.png")
 
 ## Données et code
 
-- [Données agrégées](https://object-arbutus.alliancecan.ca/d68de45e9bdf42269bb4a5fba19d525f:bq-sandbox/vincent/mosaic-birds/index.html) par région, année et espèce, sans position d'observation. Source : Atlas, Biodiversité Québec.
-- [Code de l'analyse](https://github.com/BiodiversiteQuebec/evaluation_richesse_mosaic/tree/birds-extraction/birds_analysis), adapté du [code des auteurs](https://github.com/federicastolf/MOSAIC).
+- [Données agrégées](https://object-arbutus.alliancecan.ca/d68de45e9bdf42269bb4a5fba19d525f:bq-sandbox/vincent/mosaic-birds/index.html) par région, année et espèce, sans position d'observation.
+- Observations : Atlas, Biodiversité Québec, export du 11 août 2026. Elles viennent de 34 jeux de données, dont eBird (98 %). La citation de chacun est sur la [page des données](https://object-arbutus.alliancecan.ca/d68de45e9bdf42269bb4a5fba19d525f:bq-sandbox/vincent/mosaic-birds/index.html).
+- Climat : Ouranos, [climat passé annuel](https://io.biodiversite-quebec.ca/stac2/collections/ouranos_past_climate_yearly), température moyenne et précipitations de 2000 à 2023, en moyenne sur chaque province. Lavoie et al. (2024), <https://doi.org/10.1038/s41597-023-02855-z>.
+- [Code de l'analyse](https://github.com/BiodiversiteQuebec/evaluation_richesse_mosaic/tree/main/birds_analysis), adapté du [code des auteurs](https://github.com/federicastolf/MOSAIC).

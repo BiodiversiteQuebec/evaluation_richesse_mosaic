@@ -17,6 +17,7 @@ Filters (counts of each step are written to filter_log.csv)
   years 1980-2024 with a full date (month and day); no true absence (observation_value = 0);
   datasets with a single species out (list in datasets_une_espece_exclus.csv);
   duplicate-flagged records kept (presence by visit removes the effect of copies).
+All species are kept, escaped and domestic birds included: there is no species list.
 Output has no observation coordinate and no observer name.
 """
 import csv
@@ -80,34 +81,9 @@ def main():
     merges = pd.read_csv(HERE / "name_merges.csv")
     con.execute("CREATE OR REPLACE TABLE merges(nom_origine varchar, nom_retenu varchar)")
     con.executemany("insert into merges values (?,?)", list(zip(merges.nom_origine, merges.nom_retenu)))
-    con.execute("""CREATE OR REPLACE TABLE k5pre AS SELECT k4.*, coalesce(m.nom_retenu, k4.spv) esp FROM k4 LEFT JOIN merges m ON m.nom_origine=k4.spv""")
-    step("7 apres fusion des noms doubles (lignes touchees)", "select count(*) from k5pre where esp<>spv")
-    step("  especes distinctes avant le filtre LFVQ", "select count(distinct esp) from k5pre")
-
-    # LFVQ filter (list = lfvq_birds.csv from step 5). A species is kept when its name (after merge), its original
-    # name, a name merged with it, or a former name listed by the LFVQ is a LFVQ name. Matching on two-word names.
-    lf = pd.read_csv(d / "lfvq_birds.csv", encoding="utf-8")
-    two = lambda x: " ".join(str(x).split()[:2])
-    allowed = {two(v) for c in ("nom_scientifique", "ancien_nom") for v in lf[c].dropna() if str(v).strip()}
-    for a_, b_ in zip(merges.nom_origine, merges.nom_retenu):  # a merged group is kept if any of its names is listed
-        if a_ in allowed or b_ in allowed:
-            allowed |= {a_, b_}
-    con.execute("CREATE OR REPLACE TABLE allowed(nom varchar)")
-    con.executemany("insert into allowed values (?)", [(a,) for a in sorted(allowed)])
-    con.execute("CREATE OR REPLACE TABLE k5 AS SELECT * FROM k5pre WHERE esp IN (SELECT nom FROM allowed) OR spv IN (SELECT nom FROM allowed)")
-    step("8 apres filtre LFVQ (noms et anciens noms)", "select count(*) from k5")
-    step("  especes distinctes apres le filtre LFVQ", "select count(distinct esp) from k5")
-    ex = con.execute("""SELECT esp espece, mode(vfr) FILTER (WHERE vfr IS NOT NULL) nom_fr,
-          count(distinct (lon, lat, yr, mo, dy)) FILTER (WHERE yr BETWEEN 2000 AND 2023) visites_2000_2023, count(*) n_obs,
-          'absente de la LFVQ (aucun nom ni ancien nom apparie)' raison
-        FROM k5pre WHERE NOT (esp IN (SELECT nom FROM allowed) OR spv IN (SELECT nom FROM allowed))
-        GROUP BY esp ORDER BY 3 DESC""").df()
-    lfr = {x.strip().lower() for x in lf.nom_francais.dropna()}
-    ex["nom_fr_dans_lfvq"] = ex.nom_fr.fillna("").str.strip().str.lower().isin(lfr)
-    ex.loc[ex.nom_fr_dans_lfvq, "raison"] = "appariement douteux : absente par le nom scientifique, mais son nom francais est dans la LFVQ"
-    ex.to_csv(d / "especes_exclues_lfvq.csv", index=False, encoding="utf-8")
-    print("excluded species:", len(ex), "| with more than 10 visits 2000-2023:", int((ex.visites_2000_2023 > 10).sum()))
-    print(ex[ex.visites_2000_2023 > 10][["espece", "visites_2000_2023"]].to_string(index=False))
+    con.execute("""CREATE OR REPLACE TABLE k5 AS SELECT k4.*, coalesce(m.nom_retenu, k4.spv) esp FROM k4 LEFT JOIN merges m ON m.nom_origine=k4.spv""")
+    step("7 apres fusion des noms doubles (lignes touchees)", "select count(*) from k5 where esp<>spv")
+    step("  especes distinctes", "select count(distinct esp) from k5")
 
     # 1. distinct points -> regions and cells
     con.execute("CREATE OR REPLACE TABLE pts AS SELECT * , row_number() over () pid FROM (SELECT DISTINCT lon, lat FROM k5)")
@@ -138,7 +114,7 @@ def main():
       SELECT p.pid, k5.yr, k5.mo, k5.dy, k5.esp, count(*) n
       FROM k5 JOIN pts p ON p.lon=k5.lon AND p.lat=k5.lat GROUP BY ALL""")
     con.execute("CREATE OR REPLACE TABLE vs2 AS SELECT dense_rank() OVER (ORDER BY pid,yr,mo,dy) vid, * FROM vs")
-    step("9 visites distinctes (lieu + date)", "select count(distinct vid) from vs2")
+    step("8 visites distinctes (lieu + date)", "select count(distinct vid) from vs2")
     step("  paires visite-espece", "select count(*) from vs2")
 
     # 3. aggregates per level

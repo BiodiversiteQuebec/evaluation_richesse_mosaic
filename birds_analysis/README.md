@@ -74,6 +74,7 @@ Les données ne sont **pas** dans ce dépôt. On peut [les télécharger](https:
 | `birds_region_year_species.parquet` | Une ligne par niveau × région × année × espèce, de 1980 à 2024 |
 | `regions.parquet` | Polygones simplifiés des régions, pour les cartes |
 | `regions_annees.csv` | Effort, climat et nombre d'espèces par région et par année |
+| `citations_atlas.xlsx` | Les 34 jeux de données d'Atlas utilisés : citation, licence, nombre d'observations |
 | `Y_<niveau>_2000_2023.parquet` | Présence (1) ou absence (0) : échantillons en lignes, espèces en colonnes |
 | `Xgroup_<niveau>_2000_2023.parquet` | Une ligne par région : position, climat, nombre d'échantillons |
 
@@ -107,11 +108,63 @@ Ni les unes ni les autres n'entrent dans MOSAIC, qui reçoit seulement la prése
 - `cadre_eco_1` à `cadre_eco_3` : province naturelle, région naturelle, ensemble physiographique.
 - `dom_bio_1` à `dom_bio_5` : zone de végétation, sous-zone, domaine bioclimatique, sous-domaine, région écologique.
 
-**Sources**
+## Filtres appliqués aux observations
 
-- Observations : export complet d'Atlas du 11 août 2026. eBird en fournit environ 97 %.
-- Climat : couches annuelles CaSRv32 d'Ouranos, 1980 à 2023, grille de 10 km.
-- Espèces retenues : Liste de la faune vertébrée du Québec, version du 25 mars 2026. Il reste 459 espèces.
+| Étape | Observations restantes |
+|---|---|
+| Oiseaux (classe Aves) de l'export d'Atlas | 42 486 199 |
+| Identifiés à l'espèce ou plus précisément (sous-espèces ramenées à l'espèce) | 42 391 820 |
+| Sans les 23 jeux de données à une seule espèce (GPS de fous de Bassan, suivi du huard, etc.) | 42 131 511 |
+| Années 1980 à 2024 | 41 243 653 |
+| Date complète | 41 205 585 |
+| Sans les vraies absences (valeur de 0) | **41 204 487** |
+
+Toutes les espèces sont gardées, oiseaux échappés de captivité et domestiques compris : 535 de 1980 à 2024, dont 506 de 2000 à 2023, la période analysée.
+
+### Drapeaux de qualité
+
+Atlas pose des drapeaux sur les observations douteuses ou particulières. **Aucune observation n'est retirée à cause d'un drapeau.** Voici ceux que portent les observations gardées, et ce qu'on en fait :
+
+| Drapeau | Observations | Espèces | Traitement |
+|---|---|---|---|
+| `POTENTIAL_DUPLICATED_OCCURRENCE` : même espèce, même lieu, même date | 17 566 364 (43 %) | 479 | Gardées. Toutes les copies portent le drapeau : les retirer effacerait l'espèce. Compter une espèce une seule fois par visite annule l'effet des copies, sauf dans `n_obs` |
+| `TAXON_CONFLICTING_ACCEPTED` et `TAXON_NOT_UNIQUE_ACCEPTED` : le nom valide change selon la source | 1 752 661 (4 %) | 102 | Gardées. Les noms en double ont été cherchés avec GBIF, et trois sont fusionnés (voir [`name_merges.csv`](extraction/name_merges.csv)) |
+| `TAXON_SENSITIVE` : espèce sensible | 647 912 (2 %) | 30 | Gardées : à l'échelle d'une région, l'information est grossière. Signalées par la colonne `sensible` |
+| Drapeaux techniques de GBIF : `FOOTPRINT_WKT_MISMATCH`, `IDENTIFIED_DATE_INVALID`, `BASIS_OF_RECORD_INVALID`, `MULTIMEDIA_DATE_INVALID`, `TYPE_STATUS_INVALID`, `COORDINATE_UNCERTAINTY_METERS_INVALID`, `MODIFIED_DATE_INVALID` | 1 à 94 chacun | 1 à 55 | Gardées. Ils ne touchent ni l'espèce, ni l'année |
+
+Les drapeaux d'Atlas sur l'aire de répartition (`OUT_OF_RANGE_MAPS`), la date douteuse (`DOUBTFUL_TIMESTAMP`) et les lieux imprécis (`ARTIFICIAL_HOTSPOT`) n'apparaissent sur aucun oiseau de cet export. Leur absence ne prouve pas que ces problèmes n'existent pas.
+
+## Sources
+
+### Observations d'oiseaux
+
+Atlas, Biodiversité Québec, export complet du 11 août 2026. Les observations gardées viennent de **34 jeux de données**, et eBird en fournit 98 %. Les six plus gros :
+
+| Jeu de données | Observations | Licence |
+|---|---|---|
+| EOD – eBird Observation Dataset | 40 342 819 | CC-BY-4.0 |
+| Atlas des Oiseaux Nicheurs du Québec | 632 379 | Convention d'utilisation |
+| iNaturalist Research-grade Observations | 130 388 | CC-BY-4.0, CC-BY-NC-4.0 ou CC0-1.0, selon l'observation |
+| Réseau de suivi de la biodiversité du Québec | 35 266 | CC-BY-NC-4.0 |
+| Great Backyard Bird Count | 30 856 | CC0-1.0 |
+| Birda - Global Observation Dataset | 11 658 | CC-BY-4.0 |
+
+**Pour citer ces données**, utiliser la citation de chaque jeu. Les 34 sont sur la [page de téléchargement](https://object-arbutus.alliancecan.ca/d68de45e9bdf42269bb4a5fba19d525f:bq-sandbox/vincent/mosaic-birds/index.html), et dans `citations_atlas.xlsx`, au même format que le fichier `CITATIONS` des téléchargements d'Atlas.
+
+### Climat
+
+| | |
+|---|---|
+| **Source** | Ouranos, [climat passé annuel](https://io.biodiversite-quebec.ca/stac2/collections/ouranos_past_climate_yearly), catalogue IO de Biodiversité Québec. Licence CC-BY 4.0 |
+| **Couches** | `CaSRv32_P1_AnnMeanTemp` (température moyenne annuelle) et `CaSRv32_P12_AnnualPrecip` (précipitations annuelles), une par année de 1980 à 2023, grille de 10 km |
+| **Extraction** | Moyenne de toute la région, pour chaque année. Chaque cellule compte selon la part de la région qu'elle couvre. Température convertie de kelvins en °C |
+| **Dans le modèle** | Moyenne des années échantillonnées de la région, de 2000 à 2023 |
+| **Limite** | La couche de 2024 est vide. L'analyse s'arrête donc en 2023 |
+| **Citation** | Lavoie, J., Bourgault, P., Smith, T.J. et al. (2024). *An ensemble of bias-adjusted CMIP6 climate simulations based on a high-resolution North American reanalysis*. Scientific Data 11, 64. https://doi.org/10.1038/s41597-023-02855-z |
+
+### Régions
+
+Cadre écologique de référence et domaines bioclimatiques du Québec, polygones d'Atlas simplifiés à environ 100 m, téléchargés le 16 décembre 2026.
 
 ## Refaire l'extraction
 
@@ -123,19 +176,20 @@ Il faut [`uv`](https://docs.astral.sh/uv/) et l'export complet d'Atlas, réserv�
 | `ATLAS_PARQUET` | Export d'Atlas (par défaut, le plus récent dans `~/data/atlas`) |
 | `ATLAS_API_TOKEN` | Jeton de l'API, seulement pour télécharger les polygones |
 | `OURANOS_BASE_URL` | Adresse du dossier des couches climatiques |
-| `LFVQ_XLSX` | Liste de la faune vertébrée du Québec, en Excel |
 
-Lancer depuis `birds_analysis/extraction/`, **dans cet ordre**. Le script 05 passe avant le 04, qui a besoin de la liste d'espèces :
+Lancer depuis `birds_analysis/extraction/`, dans cet ordre :
 
 ```bash
 uv run 01_regions.py            # polygones et centroïdes
 uv run 02_climate.py            # climat moyen par région et par année
 uv run 03_species_names.py      # repère les noms en double, ne fusionne rien
-uv run 05_lfvq_names.py         # lit la liste d'espèces
 uv run 04_build_extraction.py   # fichier principal
-uv run 06_mosaic_files.py       # fichiers Y et Xgroup
-uv run 07_checks.py             # vérifications
+uv run 05_mosaic_files.py       # fichiers Y et Xgroup
+uv run 06_checks.py             # vérifications
+uv run 07_citations.py          # citation de chaque jeu de données utilisé
 ```
+
+Les scripts 04 à 06 ont pris 28 minutes sur un poste de travail.
 
 Les noms fusionnés et les cas laissés de côté sont expliqués dans [`name_merges.csv`](extraction/name_merges.csv) et [`name_doubtful.csv`](extraction/name_doubtful.csv).
 
@@ -149,6 +203,8 @@ bash birds_analysis/run_birds.sh cadre_eco_1
 ```
 
 Le calcul roule dans une session `screen` : il continue si la connexion coupe.
+
+**Temps requis :** 7 min 46 s pour les provinces naturelles, du chargement des données aux figures (16 décembre 2026, 15 cœurs, Intel Xeon E5-2660 v3 à 2,6 GHz). Les régions naturelles, presque cinq fois plus nombreuses, seront plus longues : le temps n'est pas encore mesuré.
 
 | Pour | Commande |
 |---|---|

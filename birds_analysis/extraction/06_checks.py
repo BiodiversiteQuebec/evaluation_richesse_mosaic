@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["duckdb", "shapely", "geopandas", "pyarrow", "numpy", "pandas"]
 # ///
-"""Step 7. Checks on the outputs, including an independent recount from the raw Atlas parquet.
+"""Step 6. Checks on the outputs, including an independent recount from the raw Atlas parquet.
 
 The recount re-applies the filters with pandas/shapely on the raw rows of three region-years (no use of
 build.duckdb or of the point-to-region tables of step 4).
@@ -61,7 +61,7 @@ def main():
         v, c = int(r.visites_total.iloc[0]), int(r.cellules_total.iloc[0])
         p = r[r.espece == "Poecile atricapillus"]
         pv = int(p.visites_espece.iloc[0]) if len(p) else 0
-        # visits: our filters (single-species datasets, no full date, species outside the LFVQ) remove up to ~7% of visits
+        # visits: our filters (single-species datasets, no full date, records above species level) remove up to ~7% of visits
         ok = (ev * 0.93 - 2 <= v <= ev + 2) and abs(c - ec) <= max(2, 0.02 * ec) and abs(pv - ep) <= max(2, 0.02 * ep)
         print(f"reference 2020 {name}: visits {v} (ref {ev}), cells {c} (ref {ec}), Poecile atricapillus visits {pv} (ref {ep}) -> {'ok' if ok else 'FAIL'}")
     assert x20[x20.region_nom == "Péninsule d'Ungava"].espece.eq("Poecile atricapillus").sum() == 0, "mesange presente dans la peninsule d'Ungava"
@@ -77,14 +77,6 @@ def main():
     hexg = [shape(h["geom"]) for h in hx]; hexid = np.array([h["fid"] for h in hx])
     merges = pd.read_csv(HERE / "name_merges.csv"); mp = dict(zip(merges.nom_origine, merges.nom_retenu))
     one = set(pd.read_csv(d / "datasets_une_espece_exclus.csv").jeu_de_donnees)
-    lf = d / "lfvq_birds.csv"
-    allowed = None
-    if lf.exists():
-        l = pd.read_csv(lf)
-        allowed = {" ".join(str(v).split()[:2]) for c in ("nom_scientifique", "ancien_nom") for v in l[c].dropna() if str(v).strip()}
-        for a_, b_ in zip(merges.nom_origine, merges.nom_retenu):
-            if a_ in allowed or b_ in allowed:
-                allowed |= {a_, b_}
     rng = np.random.default_rng(1)
     picks = []
     for lv in ("cadre_eco_2", "cadre_eco_1", "dom_bio_5"):
@@ -102,9 +94,6 @@ def main():
         raw = raw[raw.rk.isin(["species", "subspecies", "form", "variety"]) & ~raw.sp.str.contains("×| x ", regex=True)]
         raw = raw[~raw.ds.isin(one) & raw.mo.notna() & raw.dy.notna() & (raw.v != 0)]
         raw["esp"] = raw.sp.str.split().str[:2].str.join(" ").map(lambda s: mp.get(s, s))
-        if allowed is not None:
-            orig = raw.sp.str.split().str[:2].str.join(" ")
-            raw = raw[raw.esp.isin(allowed) | orig.isin(allowed)]
         pts = shapely.points(raw.lon.values, raw.lat.values)
         raw = raw[shapely.within(pts, geom)]
         raw["vid"] = raw.lon.astype(str) + "|" + raw.lat.astype(str) + "|" + raw.mo.astype(int).astype(str) + "|" + raw.dy.astype(int).astype(str)

@@ -7,7 +7,6 @@ Ce qui reste à trancher. Une fois la réponse donnée, la question passe dans [
 | 1. Faut-il un minimum de visites par région-année ? | L'interprétation des régions du Nord | Responsable du projet |
 | 2. Quelles valeurs de sigma comparer ? | Rien : on commence avec 0,6 | Responsable du projet |
 | 3. Faut-il viser un résultat scientifique ? | La suite, après les premières figures | Équipe |
-| 4. Faut-il récupérer quelques espèces exclues à cause de leur nom ? | Rien : très peu d'observations | Responsable du projet |
 
 ## 1. Faut-il un minimum de visites par région-année ?
 
@@ -49,16 +48,3 @@ Le script accepte ce minimum avec `MOSAIC_MIN_VISITS`.
 **Ce que ça change.** Il faudrait corriger l'effort inégal, comparer plusieurs définitions d'un échantillon, valider les prédictions et obtenir une revue écologique.
 
 **Proposition.** Décider en équipe, avec les figures des provinces naturelles en main.
-
-## 4. Faut-il récupérer quelques espèces exclues à cause de leur nom ?
-
-**Contexte.** Le filtre par la Liste de la faune vertébrée retire 76 noms, soit 5 036 observations sur 41 millions. La plupart sont des oiseaux échappés ou domestiques. Quelques-uns pourraient être une espèce de la liste, sous un autre nom.
-
-| Nom exclu | Visites, 2000-2023 | Espèce possible dans la liste |
-|---|---|---|
-| *Melanitta fusca* | 32 | *Melanitta deglandi* |
-| *Anas carolinensis* | 31 | *Anas crecca* |
-
-**Ce que ça change.** Presque rien : les deux espèces possibles sont déjà bien représentées.
-
-**Proposition.** Les laisser exclues.

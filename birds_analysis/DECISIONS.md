@@ -31,8 +31,7 @@ Pour changer une décision, ajouter une ligne datée au tableau « Décisions re
 
 | Date | Décision | Raison |
 |---|---|---|
-| 2026-12-16 | Garder seulement les espèces de la Liste de la faune vertébrée du Québec | Retire les oiseaux échappés de captivité. Les errants absents de la liste sont retirés aussi. Version utilisée : fichier Excel du 25 mars 2026, car la base de données n'était pas accessible |
-| 2026-12-16 | Colin de Virginie (*Colinus virginianus*) exclu | Absent de la liste |
+| 2026-12-16 | Toutes les espèces gardées, sans liste de référence | Choix du responsable du projet. Les oiseaux échappés de captivité ou domestiques comptent donc comme les autres |
 | 2026-12-16 | Espèces sensibles gardées | À l'échelle d'une région, l'information est grossière |
 | 2026-12-16 | Noms en double fusionnés seulement avec une source | Voir [`name_merges.csv`](extraction/name_merges.csv) et les cas laissés de côté dans [`name_doubtful.csv`](extraction/name_doubtful.csv) |
 
@@ -44,6 +43,7 @@ Pour changer une décision, ajouter une ligne datée au tableau « Décisions re
 | 2026-12-16 | Sorties en fichiers statiques : dans le dépôt jusqu'à 5 Mo, sur Arbutus au-delà | Les résultats se lisent avec le code, sans alourdir le dépôt |
 | 2026-12-16 | Dépôt renommé `evaluation_richesse_mosaic` | Nom en minuscules. C'est le même fork : l'ancienne adresse redirige |
 | 2026-12-16 | Page de figures en R Markdown, publiée avec GitHub Pages, sans analyse des résultats | Montrer les mêmes figures que pour les champignons, avec des légendes pour les oiseaux |
+| 2026-12-16 | Travail sur `main`, qui publie aussi la page des figures | Choix du responsable du projet. Une seule branche à suivre |
 
 ## Décisions remplacées
 
@@ -52,4 +52,5 @@ Pour changer une décision, ajouter une ligne datée au tableau « Décisions re
 | 2026-12-16 | Fichier au niveau de l'observation, avec latitude et longitude | Fichier agrégé par région |
 | 2026-12-16 | Échantillon = visite, ou cellule × année | Échantillon = région × année |
 | 2026-12-16 | Jeux restreints exclus | Toutes les sources |
-| 2026-12-16 | Liste d'oiseaux échappés validée à la main | Filtre par la Liste de la faune vertébrée du Québec |
+| 2026-12-16 | Oiseaux échappés de captivité exclus | Toutes les espèces gardées |
+| 2026-12-16 | Travail sur la branche `birds-extraction` | Travail sur `main` |

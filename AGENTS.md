@@ -17,7 +17,7 @@ Fork de [federicastolf/MOSAIC](https://github.com/federicastolf/MOSAIC) par Biod
 - **Le dépôt est public.** N'y mettre aucune donnée d'entrée, aucun jeton, aucun chemin personnel ni nom de serveur. Les données vivent hors du dépôt, dans `MOSAIC_DATA_DIR`.
 - **Ne pas modifier les fichiers d'origine.** Adapter une fonction dans `birds_analysis/`, pour pouvoir suivre les mises à jour des auteurs (remote `upstream`).
 - **Le code d'origine n'a pas de licence.** Ne pas le copier dans un autre dépôt sans l'accord des auteurs.
-- **Aucun commit ni push sans demande explicite.** Travailler sur une branche, jamais sur `main`.
+- **Aucun commit ni push sans demande explicite.** Le travail se fait sur `main`, qui publie aussi la page des figures.
 - Code, commits et branches en anglais ; documentation en français.
 
 ## Lancer les scripts R
